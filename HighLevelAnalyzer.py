@@ -71,14 +71,26 @@ class Hla(HighLevelAnalyzer):
         details_lines = []
         msg_dict = msg.to_dict()
 
+        # The mavpackettype is duplicate information with the msg_type field in the table, so remove it.
+        msg_dict.pop('mavpackettype', None)
+
+        # This block converts the integer representation of enums to their human readable string.
+        # IE for BATTERY_STATUS message, the battery_function field now displays "1 (MAV_BATTERY_FUNCTION_ALL)".
+        for fieldname in msg.get_fieldnames():
+            enum_name = msg.fieldenums_by_name[fieldname] if fieldname in msg.fieldenums_by_name else None
+            if enum_name is not None:
+                try:
+                    value = msg_dict[fieldname]
+                    enum_value = mavutil.mavlink.enums[enum_name][value].name
+                    value = "%s (%s)" % (value, enum_value)
+                    assert fieldname in msg_dict
+                    msg_dict[fieldname] = value
+                except KeyError as e:
+                    value = "%s (%s)" % (value, "[UNKNOWN]")
+
         for field, value in msg_dict.items():
             display_value = value
-
-            # TODO - decode enums like MAV_BATTERY_FUNCTION in BATTERY_STATUS
-            # from integers to human readable.
-
             details_lines.append(f"{field}: {display_value}")
-
 
         frame = AnalyzerFrame(
             'mavlink_summary',
