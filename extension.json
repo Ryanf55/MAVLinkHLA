@@ -1,0 +1,13 @@
+{
+  "name": "MAVLink",
+  "apiVersion": "1.0.0",
+  "author": "Ryan Friedman",
+  "version": "0.0.1",
+  "description": "Analyzes MAVLink over serial - https://mavlink.io/en/",
+  "extensions": {
+    "MAVLink": {
+      "type": "HighLevelAnalyzer",
+      "entryPoint": "HighLevelAnalyzer.Hla"
+    }
+  }
+}
