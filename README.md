@@ -1,13 +1,30 @@
 
   # MAVLink
   
-## Getting started
+## Background
 
-1. Build your extension by updating the Python files for your needs
-2. Create a public Github repo and push your code 
-3. Update this README
-4. Open the Logic app and publish your extension
-5. Create a Github release
-6. Debug your hardware like you've never done before :)
+[MAVLink](https://mavlink.io/en/) is a common protocol used in the robotics for controlling drones planes, copters, rovers, boats, submarines, and other vehicles.
 
-  
+## Demo
+
+Once the extension is installed, you can use the MAVLink analyzer on any async serial stream.
+The packet name, sysid and compid will display on the timeline.
+
+![Capture Example](./capture_sample.png)
+
+For detailed packet contents, check the table, which includes all fields.
+Enums are conveniently parsed for their human readable representations.
+
+![Table Example](./table_sample.png)
+
+## Dependencies
+
+This extension uses [pymavlink](https://mavlink.io/en/mavgen_python/) to parse the messages.
+Any message in upstream MAVLink dialects is supported.
+
+Pymavlink must be installed in the user's site packages to be recognized by Saleae.
+This method of supporting dependencies is experimental.
+
+## Contributions
+
+Any contributions are welcome.
